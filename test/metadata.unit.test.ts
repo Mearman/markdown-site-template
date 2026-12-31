@@ -18,8 +18,11 @@ function doc(path: string, front: string, body: string, published: Publication =
 const repeats = 80;
 const longLimit = 210;
 
+/* The first call in the file loads what metadata is built from, which on a loaded machine running the suite twice over outlasts the default limit. */
+const firstCallTimeout = 30_000;
+
 describe('metadataFor', () => {
-  it('gives a page with its own artwork the same card size as a title card', () => {
+  it('gives a page with its own artwork the same card size as a title card', { timeout: firstCallTimeout }, () => {
     const meta = metadataFor(doc('posts/2024-05-01-a.md', 'image: /graphics/a.svg\n', 'Hello.'));
     expect(meta.openGraph).toMatchObject({ images: [{ height: 630, width: 1200 }] });
   });
