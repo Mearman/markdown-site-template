@@ -1,5 +1,7 @@
+import type { BuildOptions } from '@serwist/cli';
+
 /** Read by `serwist build` after the export and its search index. Only files whose URL names their content, the app icons and the offline page are precached. No other HTML is listed: the worker is public, and its list would give away the addresses of unlisted pages. */
-export default {
+const config: BuildOptions = {
   dontCacheBustURLsMatching: /^_next\/static\//u,
   esbuildOptions: { sourcemap: false },
   globDirectory: 'out',
@@ -7,3 +9,5 @@ export default {
   swDest: 'out/sw.js',
   swSrc: 'src/sw/service-worker.ts',
 };
+
+export default config;

@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
+import lintStaged from '../lint-staged.config';
+
 /* The prose check runs on commit (lint-staged on the staged prose files), on push and in CI (the Turborepo run), with no way round it; these read the wiring files so a change that drops it fails here. */
 
 const read = (path: string): string => readFileSync(join(process.cwd(), path), 'utf8');
@@ -21,8 +23,7 @@ describe('the prose check wiring', () => {
   });
 
   it('runs on the staged posts, pages, topics, repository notes, README and docs before each commit', () => {
-    const config = z.record(z.string(), z.union([z.string(), z.array(z.string())])).parse(JSON.parse(read('.lintstagedrc.json')));
-    const globs = Object.entries(config)
+    const globs = Object.entries(lintStaged)
       .filter(([, command]) => [command].flat().includes('eslint --no-warn-ignored'))
       .map(([glob]) => glob);
 
