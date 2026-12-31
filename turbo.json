@@ -70,7 +70,7 @@
       ]
     },
     "check:screen": {
-      "inputs": ["$TURBO_DEFAULT$"]
+      "inputs": ["$TURBO_DEFAULT$", "sensitive/**"]
     },
     "check:urls": {
       "cache": false,
@@ -168,7 +168,7 @@
     },
     "typecheck": {
       "dependsOn": ["generate:font"],
-      "inputs": ["tsconfig.json", "**/*.ts", "**/*.tsx", "scripts/blog-screen.json", "!.git/**", "!.next/**", "!.turbo/**", "!next-env.d.ts", "!node_modules/**", "!out/**"]
+      "inputs": ["tsconfig.json", "**/*.ts", "**/*.tsx", "!.git/**", "!.next/**", "!.turbo/**", "!next-env.d.ts", "!node_modules/**", "!out/**"]
     },
     "visibility": {
       "cache": false,

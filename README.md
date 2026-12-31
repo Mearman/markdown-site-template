@@ -37,7 +37,7 @@ Read [Writing content](docs/writing-content.md). The rules that always apply:
 
 ## Private content
 
-If your repository is private, the source stays private and only the built site is public. The git hooks and checks screen for secrets. Add names that must never be published to `scripts/blog-screen.json`, which is itself part of the repository, so keep the repository private if the list is sensitive.
+If your repository is private, the source stays private and only the built site is public. The git hooks and checks screen for secrets. Add names that must never be published to `sensitive/sensitive.json`, which is itself part of the repository, so keep the repository private if the list is sensitive.
 
 ## Checks
 

@@ -28,6 +28,7 @@ repo
 repos
 rust-analyzer
 subgraph
+submodule
 tritanopia
 uncached
 unikernel

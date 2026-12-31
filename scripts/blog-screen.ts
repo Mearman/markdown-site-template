@@ -2,15 +2,17 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { z } from 'zod';
 
-import defaults from './blog-screen.json';
 import type { ScreenFinding } from '../src/lib/content-screen';
 
 const names = z.array(z.string().min(1));
 const configSchema = z.object({ allow: names.default([]), clients: names, hosts: names });
 const repoCacheSchema = z.object({ repos: z.array(z.string().min(1)) });
+/* Read at run time, not imported, so that a checkout without the directory's contents (an uninitialised submodule) still typechecks and imports; screening itself then fails. */
+const committedConfig = join(dirname(fileURLToPath(import.meta.url)), '..', 'sensitive', 'sensitive.json');
 const timeout = 120_000;
 const maxBuffer = 67_108_864;
 const minDigitHostLength = 4;
@@ -102,13 +104,12 @@ export function withoutAllowedPhrases(line: string, allow: readonly string[]): s
 }
 
 /**
- * Reads the committed screening configuration from `scripts/blog-screen.json`, or from `BLOG_SCREEN_CONFIG` when set.
+ * Reads the committed screening configuration from `sensitive/sensitive.json`, or from `BLOG_SCREEN_CONFIG` when set.
  * @returns Validated client, host and allow lists.
+ * @throws When the file is missing, unreadable or not a valid configuration.
  */
 export function loadBlogScreenConfig(): BlogScreenConfig {
-  const file = process.env.BLOG_SCREEN_CONFIG;
-
-  return configSchema.parse(file === undefined ? defaults : JSON.parse(readFileSync(file, 'utf8')));
+  return configSchema.parse(JSON.parse(readFileSync(process.env.BLOG_SCREEN_CONFIG ?? committedConfig, 'utf8')));
 }
 
 /**

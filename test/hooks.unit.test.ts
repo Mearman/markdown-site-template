@@ -135,6 +135,22 @@ function pathWithoutExecutable(rawPath: string, name: string, tempRoot: string):
     .join(delimiter);
 }
 
+/* A SHA-1 object name in hexadecimal; the submodule's commit need not exist. */
+const shaLength = 40;
+
+describe('the whole-tree screen', () => {
+  it('passes over a submodule, which is a directory with no content of this repository', () => {
+    const setup = createHookRepo(true);
+    writeFileSync(join(setup.dir, 'note.txt'), 'clean\n');
+    setup.git('add', 'note.txt');
+    mkdirSync(join(setup.dir, 'module'));
+    setup.git('update-index', '--add', '--cacheinfo', `160000,${'1'.repeat(shaLength)},module`);
+
+    const run = spawnSync(jitiBin, [screenScript], { cwd: setup.dir, encoding: 'utf8', env: hookEnv(setup) });
+    expect(run.status, run.stderr).toBe(0);
+  }, caseTimeout);
+});
+
 describe('the pre-commit hook', () => {
   it('fails closed when the live configuration is missing and BLOG_SCREEN_ALLOW_MISSING is unset', () => {
     const setup = createHookRepo(false);

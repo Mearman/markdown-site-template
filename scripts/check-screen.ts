@@ -58,7 +58,8 @@ function screenAllTracked(root: string): readonly ScreenFinding[] {
   const findings: ScreenFinding[] = [];
   for (const path of paths) {
     const absolute = join(root, path);
-    if (lstatSync(absolute).isSymbolicLink()) {
+    // A symlink, or a submodule's directory, has no file content of this repository's to read.
+    if (!lstatSync(absolute).isFile()) {
       continue;
     }
     if (isSecretFilePath(path)) {

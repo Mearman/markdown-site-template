@@ -38,8 +38,19 @@ Two more rules cover link previews: `quality/description-length` warns about a d
 
 ## Screening and commit hooks
 
-Every `pnpm check:screen` run (including CI and offline checkouts) checks client and host names from `scripts/blog-screen.json`. Passing `--live` also checks private repositories visible to the signed-in GitHub account, cached in mode `0600` for 24 hours under `$XDG_CACHE_HOME/blog-screen/private-repos.json` (else `~/.cache`). It blocks client and host names and full repository names. Plain host aliases match case-sensitively and with stricter neighbours so terms such as chip names pass, while distinctive host names match case-insensitively. A bare repository name can be an ordinary word, so it contributes only to an advisory count. The check keeps the names in memory and omits them from diagnostics.
+Every `pnpm check:screen` run (including CI and offline checkouts) checks client and host names from `sensitive/sensitive.json`. Passing `--live` also checks private repositories visible to the signed-in GitHub account, cached in mode `0600` for 24 hours under `$XDG_CACHE_HOME/blog-screen/private-repos.json` (else `~/.cache`). It blocks client and host names and full repository names. Plain host aliases match case-sensitively and with stricter neighbours so terms such as chip names pass, while distinctive host names match case-insensitively. A bare repository name can be an ordinary word, so it contributes only to an advisory count. The check keeps the names in memory and omits them from diagnostics.
 
-The names are committed, so the check needs no files outside the checkout. Keep the repository private if the list is sensitive. Add a client or host to the list when it appears. An `allow` entry exempts a term, and an entry of several words exempts only that phrase. `BLOG_SCREEN_CONFIG` names another settings file, which the hook tests use. `BLOG_SCREEN_REFRESH=1` forces the private repository cache to rebuild. If a source is unavailable the hook stops. A machine that cannot reach GitHub can set `BLOG_SCREEN_ALLOW_MISSING=1` only when the `gh` command is absent, to skip the live repository lookup while retaining static, client and host checks.
+The names are committed, so the check needs no files outside the checkout. Keep the repository private if the list is sensitive. Add a client or host to the list when it appears. The file has a directory of its own so that it can be a private git submodule: see [Keeping the lists private](#keeping-the-lists-private). An `allow` entry exempts a term, and an entry of several words exempts only that phrase. `BLOG_SCREEN_CONFIG` names another settings file, which the hook tests use. `BLOG_SCREEN_REFRESH=1` forces the private repository cache to rebuild. If a source is unavailable the hook stops. A machine that cannot reach GitHub can set `BLOG_SCREEN_ALLOW_MISSING=1` only when the `gh` command is absent, to skip the live repository lookup while retaining static, client and host checks.
+
+### Keeping the lists private
+
+`sensitive/` holds only `sensitive.json`, so it can be replaced by a private repository that holds the same file:
+
+```sh
+git rm -r sensitive
+git submodule add <private repository URL> sensitive
+```
+
+CI then has to check the submodule out with a credential that can read it, such as a read-only deploy key passed to `actions/checkout` as `ssh-key` with `submodules: true`, and every new worktree needs `git submodule update --init`. A checkout without the file fails the screen rather than passing it.
 
 Commit messages must follow conventional commits and pass `pnpm check:screen --commit-msg`. Before a commit succeeds, the hook rejects binary files, runs `pnpm check:screen --staged` and fixes staged TypeScript and JSON with ESLint, which also lints the staged [prose](prose-checks.md). It validates staged titles, slugs and prose and screens the resulting Markdown with `pnpm check:screen --live --staged`. On push, the hook screens every commit and message in the pushed range with `pnpm check:screen --live --range <range>`. It also runs the same checks as Pages in a throwaway worktree, including `pnpm test:inputs` and the full build and exported-site tests.

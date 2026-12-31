@@ -169,7 +169,7 @@ describe('content screen', () => {
   it('passes on every screened corpus file in the repository', CORPUS_TEST_TIMEOUT, () => {
     const findings = screenedCorpusFiles.flatMap((file) => {
       const absolute = join(root, file);
-      if (lstatSync(absolute).isSymbolicLink()) {
+      if (!lstatSync(absolute).isFile()) {
         return [];
       }
 
