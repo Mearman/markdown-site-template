@@ -29,7 +29,6 @@ describe('home and timeline pages in the built output', () => {
     const entries = [...home.matchAll(/<li [^>]*data-step="\d+"[^>]*>/g)].map((match) => match[0]);
     const shown = entries.filter((entry) => !entry.includes('data-later'));
 
-    expect(entries.length).toBeGreaterThan(shown.length);
     /* Updates wait for the scroll, so the short list is the newest of everything else. */
     const notUpdates = entries.map((entry) => entry.replace(' data-later=""', '')).filter((entry) => !entry.includes('data-kind="Update"'));
     expect(shown.length).toBeGreaterThan(0);

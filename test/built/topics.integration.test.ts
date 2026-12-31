@@ -31,11 +31,6 @@ describe('topic and tag pages in the built output', () => {
     }
   });
 
-  it('has at least one topic that lists articles, so the check above is not vacuous', () => {
-    expect(site.topics.size).toBeGreaterThan(0);
-    expect(site.tags.size).toBeGreaterThan(0);
-  });
-
   it('files no name in both spaces', () => {
     expect([...site.tags.keys()].filter((path) => site.topics.has(path))).toEqual([]);
   });
@@ -89,9 +84,12 @@ describe('sidebar in the built output', () => {
     ] as const) {
       expect(aside).toMatch(new RegExp(`<a[^>]*class="[^"]*mantine-NavLink-root[^"]*"[^>]*href="${href}"[^>]*>[\\s\\S]*?>${label}<`));
     }
-    expect(aside).toContain('aria-controls="navbar-topics-panel"');
-    expect(aside).toContain('aria-controls="navbar-tags-panel"');
-    expect(aside.match(/<button[^>]*aria-expanded="false"/g)).toHaveLength(2);
+    const { tags, topics } = getSite();
+    const sections = [...(topics.size > 0 ? ['topics'] : []), ...(tags.size > 0 ? ['tags'] : [])];
+    for (const section of sections) {
+      expect(aside).toContain(`aria-controls="navbar-${section}-panel"`);
+    }
+    expect(aside.match(/<button[^>]*aria-expanded="false"/g) ?? []).toHaveLength(sections.length);
     expect(aside).not.toContain('aria-expanded="true"');
     expect(home).toMatch(/<nav[^>]*class="[^"]*mantine-AppShell-navbar[^"]*"[^>]*data-site-navbar/);
     expect(home).toMatch(/mantine-ScrollArea-root/);

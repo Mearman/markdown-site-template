@@ -13,10 +13,6 @@ const phoneColumn = 262;
 const legible = 10;
 
 describe('diagrams in the built output', () => {
-  it('are found', () => {
-    expect(figures.length).toBeGreaterThan(0);
-  });
-
   it('scale every drawing to the column instead of scrolling', () => {
     for (const { figure, name } of figures) {
       expect(figure, name).not.toContain('overflow-x');

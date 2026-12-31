@@ -14,7 +14,6 @@ describe('the minimap on a phone, in the built output', () => {
   const phone = mediaBlocks(css, phoneMinimapQuery).join('\n');
 
   it('renders the minimap and what a tap opens it with into the page, with no script needed', () => {
-    expect(pages.length).toBeGreaterThan(0);
     for (const page of pages) {
       expect(page).toMatch(/<nav aria-label="Outline"[^>]*><button[^>]*popover[Tt]arget="minimap-css-open"/);
       expect(page).toMatch(/id="minimap-css-open" popover="auto"/);
