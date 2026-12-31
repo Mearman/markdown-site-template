@@ -1,0 +1,167 @@
+[
+  {
+    "id": "spaced-double-hyphen",
+    "pattern": "(?<=\\s)--(?=\\s)",
+    "reason": "is a spaced double hyphen standing in for a dash",
+    "source": "this site's writing rules: no spaced double hyphen as a dash",
+    "suggestion": "use a full stop, comma, colon or brackets"
+  },
+  {
+    "caseSensitive": true,
+    "id": "em-dash",
+    "pattern": "—",
+    "reason": "is an em dash, which LLM output overuses",
+    "source": "this site's writing rules: avoid em dashes in prose; Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"Overuse of em dashes\" (WP:AIDASH)",
+    "suggestion": "use a full stop, comma, colon or brackets"
+  },
+  {
+    "caseSensitive": true,
+    "id": "spaced-en-dash",
+    "pattern": "(?<=\\s)–(?=\\s)",
+    "reason": "is a spaced en dash standing in for an em dash",
+    "source": "this site's writing rules: avoid em dashes in prose (a spaced en dash is the same dash in another width)",
+    "suggestion": "use a full stop, comma, colon or brackets; keep the unspaced en dash for ranges such as 2019–2020"
+  },
+  {
+    "id": "delve",
+    "pattern": "\\bdelv(?:e|es|ed|ing)\\b",
+    "reason": "is a stock LLM word",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), vocabulary list; Kobak et al., Delving into LLM-assisted writing in biomedical publications through excess vocabulary, https://arxiv.org/abs/2406.07016 (snapshot https://web.archive.org/web/20261120173947/https://arxiv.org/abs/2406.07016)",
+    "suggestion": "write \"look at\", \"study\" or say what was found"
+  },
+  {
+    "id": "tapestry",
+    "pattern": "\\btapestr(?:y|ies)\\b",
+    "reason": "is a stock LLM word when used as an abstract noun",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"tapestry (as an abstract noun)\"",
+    "suggestion": "name the things it stands for"
+  },
+  {
+    "id": "landscape",
+    "pattern": "\\b(?:evolving|changing|ever-changing|ever-evolving|shifting|current|modern|digital|technological|technology|tech|competitive|business|regulatory|security|software|media|political|AI) landscape\\b|\\blandscape of (?!the (?:photo|image|picture))",
+    "reason": "uses \"landscape\" as an abstract noun, a stock LLM phrase",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"landscape (as an abstract noun)\" and \"evolving landscape\"",
+    "suggestion": "name the field, market or set of tools"
+  },
+  {
+    "id": "important-to-note",
+    "pattern": "\\bit(?: is|['\\u2019]s) (?:important|crucial|essential|vital) to (?:note|remember|understand|recognise|recognize)\\b",
+    "reason": "is a didactic disclaimer",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"Didactic disclaimers\" (WP:DIDACTIC)",
+    "suggestion": "state the point; if it matters the reader will see why"
+  },
+  {
+    "id": "worth-noting",
+    "pattern": "\\bit(?: is|['\\u2019]s) worth (?:noting|mentioning|pointing out)\\b",
+    "reason": "is a didactic disclaimer",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"Didactic disclaimers\" (WP:DIDACTIC), of which this is the same pattern; this site's writing rules: no explaining the obvious",
+    "suggestion": "state the point"
+  },
+  {
+    "id": "in-conclusion",
+    "pattern": "\\bin (?:conclusion|summary)\\b",
+    "reason": "opens a section summary, a stock LLM structure",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"Section summaries\" (WP:CONCLUSION)",
+    "suggestion": "end on the last point, or give the conclusion its own heading"
+  },
+  {
+    "id": "fast-paced",
+    "pattern": "\\bin (?:today['\\u2019]s|the) (?:fast-paced|ever-changing|ever-evolving|rapidly (?:changing|evolving)) (?:world|age|era|landscape|environment)\\b",
+    "reason": "is a template opener",
+    "source": "this site's writing rules: no template-filling",
+    "suggestion": "delete it and start with the subject"
+  },
+  {
+    "id": "navigate-complexities",
+    "pattern": "\\bnavigat(?:e|es|ed|ing) (?:the )?(?:complexities|intricacies|challenges|nuances)\\b",
+    "reason": "is a stock LLM phrase",
+    "source": "this site's writing rules: no template-filling; Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), vocabulary of vague abstraction (\"intricate/intricacies\")",
+    "suggestion": "say what has to be done"
+  },
+  {
+    "id": "unlock",
+    "pattern": "\\bunlock(?:s|ed|ing)? (?:the |its |their |your |new )?(?:potential|power|value|possibilities|insights|benefits|full)\\b",
+    "reason": "uses \"unlock\" figuratively, a stock LLM word",
+    "source": "Kobak et al., Delving into LLM-assisted writing in biomedical publications through excess vocabulary, https://arxiv.org/abs/2406.07016 (snapshot https://web.archive.org/web/20261120173947/https://arxiv.org/abs/2406.07016), excess word \"unlocking\"",
+    "suggestion": "say what it makes possible"
+  },
+  {
+    "id": "leverage",
+    "pattern": "\\bleverag(?:es|ed|ing)\\b|\\b(?:to|can|could|will|we|they|you|I) leverage\\b",
+    "reason": "uses \"leverage\" as a verb",
+    "source": "GOV.UK A to Z style guide, words to avoid, https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/ (snapshot https://web.archive.org/web/20261204044852/https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/): \"leverage (unless in the financial sense), use influence or use\"; Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), vocabulary list",
+    "suggestion": "write \"use\""
+  },
+  {
+    "id": "robust",
+    "pattern": "\\brobust(?:ly|ness)?\\b",
+    "reason": "is a stock word GOV.UK and the AI-writing lists both flag",
+    "source": "GOV.UK A to Z style guide, words to avoid, https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/ (snapshot https://web.archive.org/web/20261204044852/https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/): \"robust (unless talking about a sturdy object)\"; Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), vocabulary list",
+    "suggestion": "say what it withstands (\"survives a restart\", \"handles malformed input\")"
+  },
+  {
+    "id": "seamless",
+    "pattern": "\\bseamless(?:ly)?\\b",
+    "reason": "is a stock LLM word",
+    "source": "Kobak et al., Delving into LLM-assisted writing in biomedical publications through excess vocabulary, https://arxiv.org/abs/2406.07016 (snapshot https://web.archive.org/web/20261120173947/https://arxiv.org/abs/2406.07016), excess words \"seamless\" and \"seamlessly\"; Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)",
+    "suggestion": "say what the reader does not have to do"
+  },
+  {
+    "id": "game-changer",
+    "pattern": "\\bgame[- ]chang(?:er|ers|ing)\\b",
+    "reason": "is hype",
+    "source": "this site's writing rules: write like a developer, not an LLM",
+    "suggestion": "say what changed and by how much"
+  },
+  {
+    "id": "dive-into",
+    "pattern": "\\b(?:dive|dives|diving|dived|dove) (?:deep |deeper )?into\\b|\\bdeep[- ]dives?\\b",
+    "reason": "is a stock LLM phrase",
+    "source": "Kobak et al., Delving into LLM-assisted writing in biomedical publications through excess vocabulary, https://arxiv.org/abs/2406.07016 (snapshot https://web.archive.org/web/20261120173947/https://arxiv.org/abs/2406.07016), quoted as LLM-style flowery language: \"takes a deep dive into\"",
+    "suggestion": "write \"look at\" or start with the content"
+  },
+  {
+    "id": "realm",
+    "pattern": "\\brealms?\\b",
+    "reason": "is a stock LLM word",
+    "source": "Kobak et al., Delving into LLM-assisted writing in biomedical publications through excess vocabulary, https://arxiv.org/abs/2406.07016 (snapshot https://web.archive.org/web/20261120173947/https://arxiv.org/abs/2406.07016), citing Liang et al. (2024) for \"realm\" among the top LLM-preferred words",
+    "suggestion": "write \"field\", \"area\" or name it"
+  },
+  {
+    "id": "not-just-but",
+    "pattern": "\\b(?:is|are|was|were|it['\\u2019]s|isn['\\u2019]t|aren['\\u2019]t)? ?not (?:just|merely|simply) [^.;:!?]{1,80}?[,;] (?:but|it['\\u2019]s|it is)\\b",
+    "reason": "is the \"not just X, but Y\" construction LLMs overuse",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"Not just X, but also Y\" (citing Robbins)",
+    "suggestion": "state Y"
+  },
+  {
+    "id": "not-only-but-also",
+    "pattern": "\\bnot only\\b[^.;:!?]{1,120}?\\bbut(?: also)?\\b",
+    "reason": "is the \"not only ... but also\" construction LLMs overuse",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"Not just X, but also Y\" (citing Robbins)",
+    "suggestion": "state both points plainly, or drop the weaker one"
+  },
+  {
+    "id": "rhetorical-heading",
+    "pattern": "\\?\\s*$",
+    "reason": "makes a heading a rhetorical question",
+    "scope": "heading",
+    "source": "this site's writing rules: no rhetorical headers",
+    "suggestion": "make the heading the answer"
+  },
+  {
+    "id": "hedging-opener",
+    "pattern": "^(?:arguably|it could be said|it can be argued|it might be argued|one could argue|some would say|it goes without saying)\\b",
+    "reason": "hedges the sentence before it starts",
+    "scope": "opening",
+    "source": "this site's writing rules: no hedging",
+    "suggestion": "make the claim, or give the evidence for it"
+  },
+  {
+    "id": "intensifier",
+    "pattern": "(?<!\\b(?:the|this|that|its|their|his|her|our|your|my) )\\b(?:very|incredibly|extremely)\\b(?= \\p{L})",
+    "reason": "is a filler intensifier",
+    "source": "Wikipedia, Signs of AI writing, https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing (snapshot https://web.archive.org/web/20261213190212/https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), \"Qualifiers and intensifiers\" (citing Reinhart et al., Do LLMs write like humans?, PNAS 122(8), 2025, https://doi.org/10.1073/pnas.2422455122)",
+    "suggestion": "delete it, or give the figure that shows the degree"
+  }
+]

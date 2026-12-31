@@ -1,0 +1,36 @@
+# An entry is accepted exactly as written; an entry starting with a lower-case letter also accepts the same word capitalised. A name written in an American spelling (rust-analyzer) is also exempt from the Americanism rule.
+# Words the en-GB dictionary does not hold but this site uses correctly: technical terms, product, project and people's names, one per line, sorted by code point.
+ESLint
+Machado
+Pagefind
+Turborepo
+Wayback
+achromatopsia
+al
+allowlist
+asciicast
+backlinks
+bundler
+config
+deuteranopia
+dev
+doi
+esbuild
+et
+greyscale
+lockfile
+microcontent
+octilinear
+octilinearly
+pnpm
+protanopia
+repo
+repos
+rust-analyzer
+subgraph
+tritanopia
+uncached
+unikernel
+vitest
+webpack
+worktree

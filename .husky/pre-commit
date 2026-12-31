@@ -1,0 +1,5 @@
+set -e
+pnpm check:binary --staged
+pnpm check:screen --staged
+pnpm exec lint-staged
+pnpm check:screen --live --staged

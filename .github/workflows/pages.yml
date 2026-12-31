@@ -1,0 +1,71 @@
+name: Pages
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  # A newer push to main must not cancel a deploy that is already running.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - if: github.event_name == 'pull_request'
+        run: pnpm commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
+      # Turbo restores the export and the Pagefind index before checking them.
+      # Always run visibility checks and check the working tree after the tests.
+      # A Markdown edit changes the Turbo task key. Keep the router's own
+      # checkpoints available to that new task, including after a failed build.
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            .turbo/cache
+            node_modules/.cache/graph-route
+          key: turbo-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: turbo-
+      - run: pnpm turbo run check:binary check:screen check:prose check:urls lint lint:turbo typecheck test test:inputs visibility check:export
+        env:
+          DO_NOT_TRACK: 1
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISHED_URLS_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+      - if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            .turbo/cache
+            node_modules/.cache/graph-route
+          key: turbo-${{ github.sha }}-${{ github.run_attempt }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

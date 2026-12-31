@@ -1,0 +1,10 @@
+allowBuilds:
+  '@swc/core': false
+  esbuild: false
+minimumReleaseAgeExclude:
+  - '@exadev/*'
+overrides:
+  # Versions below these carry published advisories and are pinned by packages with no release that asks for a fixed one.
+  'css-what@<8.1.0': ^8.1.0
+  'katex@<0.18.2': 0.19.1
+  'minimatch@>=7.0.0 <11.0.10': ^11.0.10

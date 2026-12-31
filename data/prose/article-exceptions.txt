@@ -1,0 +1,31 @@
+# A word, lower-case, then the article it takes where its first letter suggests the other one, one per line, sorted by code point.
+# An entry ending in * is a stem and covers every word that starts with it; any other entry covers only that word.
+# "an" before a silent h; "a" before a "you" or "w" sound spelt with a vowel, and before an acronym read as a word (a README, a LAN, a SQL query read "sequel").
+eu* a
+heir* an
+honest* an
+honor* an
+honour* an
+hour* an
+lan a
+once a
+one a
+readme a
+sql a
+ubiq* a
+unic* a
+unif* a
+unik* a
+unil* a
+union* a
+uniq* a
+unis* a
+unit* a
+univ* a
+unix a
+uranium a
+usa* a
+use* a
+usu* a
+uti* a
+utopi* a

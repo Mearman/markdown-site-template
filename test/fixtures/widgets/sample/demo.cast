@@ -1,0 +1,3 @@
+{"version": 3, "term": {"cols": 80, "rows": 24}, "title": "Sample session"}
+[0.2, "o", "$ echo hello\r\n"]
+[0.4, "o", "hello\r\n"]

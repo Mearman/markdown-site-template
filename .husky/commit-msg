@@ -1,0 +1,3 @@
+set -e
+pnpm exec commitlint --edit "$1"
+pnpm check:screen --commit-msg "$1"

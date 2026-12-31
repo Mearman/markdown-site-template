@@ -1,0 +1,56 @@
+# Markdown Site Template
+
+> A template for a personal site: posts and pages written as markdown that reads the same on github.com and builds into a static Next.js site.
+
+It gives you posts, pages and topics, citations, maths, charts and diagrams, full-text search, a graph of how pages link to each other, social cards, an installable app and checks that stop secrets and unfinished drafts from being published.
+
+## Start your own site
+
+1. Select **Use this template** on github.com.
+2. Edit [`src/site.config.ts`](src/site.config.ts): your name, the address of the site, your GitHub accounts and the repository name.
+3. In the repository settings, set **Pages** to deploy from **GitHub Actions**.
+4. Replace the sample files in `posts/`, `pages/` and `topics/` with your own.
+5. Push to `main`.
+
+The site must be served from the root of its origin: a `<user>.github.io` repository, or any repository with a custom domain set in the Pages settings. A project address such as `<user>.github.io/<repo>/` does not work.
+
+## Prerequisites
+
+Node.js 24 or later, pnpm at the version in the `packageManager` field of `package.json`, and the `gh` CLI signed in to GitHub if you will commit.
+
+## Install and run
+
+```sh
+pnpm install
+pnpm next dev --webpack
+```
+
+The site is then at http://localhost:3000. [Dev server, build and search](docs/dev-server-and-search.md) covers the build.
+
+## Writing
+
+Read [Writing content](docs/writing-content.md). The rules that always apply:
+
+- Posts are `posts/YYYY-MM-DD-slug.md`. Evergreen pages go under `pages/`, topics under `topics/` and repository notes under `repos/owner/name.md`.
+- Everything is unpublished until its front matter says `published: true` or `published: unlisted`.
+- Every external link carries a dated entry, in `data/references.json` or a footnote.
+
+## Private content
+
+If your repository is private, the source stays private and only the built site is public. The git hooks and checks screen for secrets. Add names that must never be published to `scripts/blog-screen.json`, which is itself part of the repository, so keep the repository private if the list is sensitive.
+
+## Checks
+
+```sh
+pnpm eslint .
+pnpm tsc --noEmit
+pnpm check:binary
+pnpm check:screen
+pnpm check:urls
+pnpm test
+pnpm test:built
+pnpm test:inputs
+pnpm check:prose
+```
+
+See [Checks](docs/checks.md), [Prose checks](docs/prose-checks.md), [Task caching](docs/task-caching.md) and [The site graph](docs/graph.md).

@@ -1,0 +1,7 @@
+# Read by `pagefind --site out` after the build. Only a listed published article, a topic or tag page and the posts page carry `data-pagefind-body`, so unlisted pages, the not-written-yet placeholders, redirects and date archive pages are left out of the index. The reading aids repeat text the page already has, so they are kept out of titles and excerpts.
+site: out
+exclude_selectors:
+  - "[data-progress]"
+  - "[data-progress-mobile]"
+  - "[data-heading-outline]"
+  - "[data-backlinks]"

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalPassThroughEnv": ["HTTPS_PROXY", "https_proxy", "NO_PROXY", "no_proxy", "NODE_EXTRA_CA_CERTS", "NODE_USE_ENV_PROXY", "SSL_CERT_FILE"],
+  "tasks": {
+    "build:export": {
+      "dependsOn": ["clean:export", "generate:font"],
+      "inputs": [
+        "app/**",
+        "src/**",
+        "data/**",
+        "{posts,pages,topics,repos}/**",
+        "public/**",
+        "types/**",
+        "next.config.ts",
+        "tsconfig.json",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "outputs": [
+        "out/**",
+        "!out/pagefind/**",
+        "!out/sw.js"
+      ]
+    },
+    "build:index": {
+      "dependsOn": ["build:export"],
+      "inputs": [
+        "pagefind.yml",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "outputs": ["out/pagefind/**"]
+    },
+    "build:sw": {
+      "dependsOn": ["build:index"],
+      "inputs": [
+        "serwist.config.ts",
+        "src/sw/**",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "outputs": ["out/sw.js"]
+    },
+    "check:binary": {
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
+    "check:export": {
+      "cache": false,
+      "dependsOn": ["test:export"],
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
+    "check:prose": {
+      "dependsOn": ["generate:font"],
+      "inputs": [
+        "*.md",
+        "docs/**/*.md",
+        "{posts,pages,topics,repos}/**/*.md",
+        "src/lib/**",
+        "src/site.config.ts",
+        "eslint.config.ts",
+        "eslint-rules/**",
+        "tsconfig.json",
+        ".gitignore",
+        "data/references.json",
+        "data/prose/**",
+        "data/prose-baseline.json",
+        "public/graphics/**/*.svg",
+        "package.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    "check:screen": {
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
+    "check:urls": {
+      "cache": false,
+      "inputs": [
+        "{posts,pages}/**/*.md",
+        "src/lib/**",
+        "src/site.config.ts",
+        "scripts/check-urls.ts",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "passThroughEnv": ["PUBLISHED_URLS_BASE"]
+    },
+    "clean:export": {
+      "cache": false,
+      "dependsOn": [
+        "route:graph",
+        "visibility"
+      ],
+      "inputs": [
+        "scripts/clean-export.ts",
+        "package.json"
+      ]
+    },
+    "generate:font": {
+      "inputs": [
+        "scripts/generate-title-font.ts",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "outputs": [
+        "node_modules/.cache/site-data/pinned-title-font.json"
+      ]
+    },
+    "lint": {
+      "dependsOn": ["generate:font"],
+      "inputs": [".gitignore", "eslint.config.ts", "tsconfig.json", "**/*.ts", "**/*.tsx", "**/*.json", "!.git/**", "!.next/**", "!.turbo/**", "!next-env.d.ts", "!node_modules/**", "!out/**"]
+    },
+    "lint:turbo": {
+      "dependsOn": ["generate:font"],
+      "description": "Lints turbo.json against package.json, the hooks, the workflows and the tracked files, so its inputs are the whole tree; lint leaves turbo.json out so that this reach does not rerun it on every edit.",
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
+    "route:graph": {
+      "dependsOn": ["titles", "generate:font"],
+      "inputs": [
+        "**/*.md",
+        "data/**",
+        "src/lib/**",
+        "src/site.config.ts",
+        "scripts/route-graph.ts",
+        "package.json",
+        "pnpm-lock.yaml",
+        "!.git/**",
+        "!.next/**",
+        "!.turbo/**",
+        "!node_modules/**",
+        "!out/**"
+      ],
+      "outputs": [
+        "node_modules/.cache/graph-route/*.json"
+      ]
+    },
+    "test": {
+      "dependsOn": ["generate:font"],
+      "inputs": [".github/workflows/*.yml", ".husky/*", "*.md", "docs/**/*.md", "{posts,pages,topics,repos}/**", "app/**", "data/**", "public/graphics/**/*.svg", "src/**", "**/*.ts", "**/*.tsx", "**/*.json", "!.git/**", "!.next/**", "!.turbo/**", "!next-env.d.ts", "!node_modules/**", "!out/**"],
+      "passThroughEnv": ["VITEST_MAX_WORKERS"]
+    },
+    "test:export": {
+      "dependsOn": ["build:sw"],
+      "env": ["PUBLISHED_URLS_BASE"],
+      "inputs": ["$TURBO_DEFAULT$"],
+      "passThroughEnv": ["VITEST_MAX_WORKERS"]
+    },
+    "test:inputs": {
+      "inputs": ["$TURBO_DEFAULT$"],
+      "passThroughEnv": ["VITEST_MAX_WORKERS"]
+    },
+    "titles": {
+      "inputs": [
+        "**/*.md",
+        "src/lib/**",
+        "src/site.config.ts",
+        "data/**",
+        "scripts/titles.ts",
+        "package.json",
+        "pnpm-lock.yaml",
+        "!.git/**",
+        "!.next/**",
+        "!.turbo/**",
+        "!node_modules/**",
+        "!out/**"
+      ],
+      "outputs": ["node_modules/.cache/site-data/external-titles.json"]
+    },
+    "typecheck": {
+      "dependsOn": ["generate:font"],
+      "inputs": ["tsconfig.json", "**/*.ts", "**/*.tsx", "scripts/blog-screen.json", "!.git/**", "!.next/**", "!.turbo/**", "!next-env.d.ts", "!node_modules/**", "!out/**"]
+    },
+    "visibility": {
+      "cache": false,
+      "dependsOn": ["titles"],
+      "inputs": [
+        "scripts/repo-visibility.ts",
+        "src/lib/**",
+        "src/site.config.ts",
+        "data/**",
+        "{posts,pages,topics,repos}/**/*.md",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "passThroughEnv": [
+        "GH_TOKEN",
+        "GITHUB_TOKEN"
+      ]
+    }
+  }
+}

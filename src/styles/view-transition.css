@@ -1,0 +1,18 @@
+/* Moving between pages animates the header name between its place over the home heading and its place in the header, and each sidebar section between its open and closed sizes, in browsers that support cross-document view transitions; elsewhere the page simply changes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(site-name) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Each sidebar section and its list keep their identity from one page to the next, so a list that opens or closes because of the page reached grows or shrinks with the site name's timing instead of jumping, and a post moving between two timelines travels in step with them. */
+  ::view-transition-group(.sidebar-collection),
+  ::view-transition-group(.timeline-post) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}

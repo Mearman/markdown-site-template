@@ -1,0 +1,71 @@
+# Refuses a push whose new commits fail screening or whose branch tip fails the project's own checks. Screens every new commit in the pushed range (so an intermediate leak cannot enter history) and verifies each branch tip in a throwaway worktree.
+set -e
+zero=0000000000000000000000000000000000000000
+top=$(git rev-parse --show-toplevel)
+# Resolve the source checkout's Turbo cache before entering the temporary
+# worktree. Keep completed searches even if routing stops before a cache hit.
+TURBO_CACHE_DIR="${TURBO_CACHE_DIR:-.turbo/cache}"
+case "$TURBO_CACHE_DIR" in
+  /*) ;;
+  *) TURBO_CACHE_DIR="$top/$TURBO_CACHE_DIR" ;;
+esac
+export TURBO_CACHE_DIR
+steps="$top/node_modules/.cache/graph-route/steps"
+export DO_NOT_TRACK=1
+
+verify() {
+  sha=$1
+  short=$(git rev-parse --short "$sha")
+  dir="${top}-worktrees/pre-push-${short}"
+  git worktree remove --force "$dir" 2>/dev/null || rm -rf "$dir"
+  git worktree prune
+  git worktree add --detach --quiet "$dir" "$sha" || return 1
+  status=0
+  (
+    cd "$dir" || exit 1
+    echo "pre-push: checking ${short}" >&2
+    pnpm install --frozen-lockfile >&2 &&
+      mkdir -p "$steps" node_modules/.cache/graph-route &&
+      ln -s "$steps" node_modules/.cache/graph-route/steps &&
+      pnpm turbo run check:binary check:screen check:prose check:urls lint lint:turbo typecheck test test:inputs visibility check:export >&2
+  ) || status=1
+  git worktree remove --force "$dir"
+  return "$status"
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$local_sha" = "$zero" ]; then
+    continue
+  fi
+  if [ "$remote_sha" = "$zero" ]; then
+    new_commits=$(git rev-list "$local_sha" --not --remotes)
+    range_spec="${zero}..${local_sha}"
+  elif new_commits=$(git rev-list "${remote_sha}..${local_sha}" 2>/dev/null); then
+    range_spec="${remote_sha}..${local_sha}"
+  else
+    new_commits=$(git rev-list "$local_sha" --not --remotes)
+    range_spec="${zero}..${local_sha}"
+  fi
+  # Archive tags pointing to commits already on a remote branch skip all checks; tags introducing unpushed commits are still screened for leaks.
+  case "$remote_ref" in
+    refs/tags/*)
+      if [ -n "$new_commits" ]; then
+        if ! pnpm check:screen --live --range "$range_spec" >&2; then
+          echo "pre-push: refusing to push ${local_ref}: screening failed on $(git rev-parse --short "$local_sha")" >&2
+          exit 1
+        fi
+      fi
+      continue
+      ;;
+  esac
+  if [ -n "$new_commits" ]; then
+    if ! pnpm check:screen --live --range "$range_spec" >&2; then
+      echo "pre-push: refusing to push ${local_ref}: screening failed on $(git rev-parse --short "$local_sha")" >&2
+      exit 1
+    fi
+  fi
+  if ! verify "$local_sha"; then
+    echo "pre-push: refusing to push ${local_ref}: the checks above failed on $(git rev-parse --short "$local_sha")" >&2
+    exit 1
+  fi
+done
