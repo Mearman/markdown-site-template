@@ -112,10 +112,10 @@ function runPrePush(
 }
 
 describe('the pre-push hook', () => {
-  it.each([undefined, 'local cache'])('keeps completed searches when a checked worktree fails with cache %s', (cache) => {
+  it.each([undefined, 'local cache'])('keeps completed searches when a checked worktree fails with TURBO_CACHE_DIR %s', (cache) => {
     const setup = createRepo(true);
     const steps = join(setup.dir, 'node_modules/.cache/graph-route/steps');
-    const store = join(setup.dir, cache ?? '.turbo/cache');
+    const store = join(setup.dir, cache ?? 'unused');
     mkdirSync(store, { recursive: true });
     writeFileSync(join(store, 'cached'), 'source');
     writeFileSync(join(setup.dir, 'post.md'), 'A post.\n');
@@ -126,14 +126,14 @@ describe('the pre-push hook', () => {
     writeFileSync(stub, readFileSync(stub, 'utf8').replace('exit 1', `
 if [ "$1" = install ]; then exit 0; fi
 if [ "$1" = check ]; then
-  cat "$TURBO_CACHE_DIR/cached" > node_modules/.cache/graph-route/steps/saved
+  if [ -n "\${TURBO_CACHE_DIR:-}" ]; then cat "$TURBO_CACHE_DIR/cached"; else printf unset; fi > node_modules/.cache/graph-route/steps/saved
 fi
 exit 1`));
 
     const result = runPrePush(setup, [`refs/heads/main ${tip} refs/heads/main ${zero}`], cache === undefined ? {} : { cache });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('the checks above failed');
-    expect(readFileSync(join(steps, 'saved'), 'utf8')).toBe('source');
+    expect(readFileSync(join(steps, 'saved'), 'utf8')).toBe(cache === undefined ? 'unset' : 'source');
   }, caseTimeout);
 
   it('lets an archive tag on an already-remote commit push through without screening or code checks', () => {

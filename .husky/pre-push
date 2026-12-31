@@ -2,14 +2,11 @@
 set -e
 zero=0000000000000000000000000000000000000000
 top=$(git rev-parse --show-toplevel)
-# Resolve the source checkout's Turbo cache before entering the temporary
-# worktree. Keep completed searches even if routing stops before a cache hit.
-TURBO_CACHE_DIR="${TURBO_CACHE_DIR:-.turbo/cache}"
-case "$TURBO_CACHE_DIR" in
-  /*) ;;
-  *) TURBO_CACHE_DIR="$top/$TURBO_CACHE_DIR" ;;
+# Unset, TURBO_CACHE_DIR leaves Turbo sharing the primary checkout's cache with every linked worktree, this hook's temporary one included. A caller's relative value is resolved before entering that worktree.
+case "${TURBO_CACHE_DIR:-}" in
+  '' | /*) ;;
+  *) export TURBO_CACHE_DIR="$top/$TURBO_CACHE_DIR" ;;
 esac
-export TURBO_CACHE_DIR
 steps="$top/node_modules/.cache/graph-route/steps"
 export DO_NOT_TRACK=1
 

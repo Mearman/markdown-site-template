@@ -32,17 +32,21 @@ jobs:
       # Turbo restores the export and the Pagefind index before checking them.
       # Always run visibility checks and check the working tree after the tests.
       # A Markdown edit changes the Turbo task key. Keep the router's own
-      # checkpoints available to that new task, including after a failed build.
+      # checkpoints and the Next.js build cache available to that new task, including
+      # after a failed build.
       - uses: actions/cache/restore@v6
         with:
           path: |
             .turbo/cache
             node_modules/.cache/graph-route
+            .next/cache
           key: turbo-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: turbo-
       - run: pnpm check
         env:
           DO_NOT_TRACK: 1
+          # Stops the saved cache growing with every run.
+          TURBO_CACHE_MAX_AGE: 7d
           GITHUB_TOKEN: ${{ github.token }}
           PUBLISHED_URLS_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
       - if: always()
@@ -51,6 +55,7 @@ jobs:
           path: |
             .turbo/cache
             node_modules/.cache/graph-route
+            .next/cache
           key: turbo-${{ github.sha }}-${{ github.run_attempt }}
       - uses: actions/upload-pages-artifact@v5
         with:
