@@ -172,7 +172,7 @@ function loadCommitted(): { readonly allow: readonly string[]; readonly screen: 
       return { allow: [], screen: emptyScreen };
     }
 
-    return failUsage('blog-screen: cannot load private sources. Check the configuration, inventories and gh authentication.');
+    return failUsage('blog-screen: cannot load private sources. Check the configuration (if sensitive/ is an empty submodule, run git submodule update --init), inventories and gh authentication.');
   }
 }
 
@@ -186,7 +186,7 @@ function loadLiveRepos(allow: readonly string[]): TextScreen {
       return emptyScreen;
     }
 
-    return failUsage('blog-screen: cannot load private sources. Check the configuration, inventories and gh authentication.');
+    return failUsage('blog-screen: cannot load private sources. Check the configuration (if sensitive/ is an empty submodule, run git submodule update --init), inventories and gh authentication.');
   }
 }
 

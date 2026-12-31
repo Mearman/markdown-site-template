@@ -70,7 +70,7 @@
       ]
     },
     "check:screen": {
-      "inputs": ["$TURBO_DEFAULT$", "sensitive/**"]
+      "inputs": ["$TURBO_DEFAULT$", "sensitive/sensitive.json"]
     },
     "check:urls": {
       "cache": false,

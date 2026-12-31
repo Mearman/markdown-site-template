@@ -79,7 +79,7 @@ function ignoredAmong(paths: readonly string[]): readonly string[] {
   return result.stdout.split('\0').filter((path) => path !== '');
 }
 
-const tracked = new Set(run('git', ['ls-files', '-z']).stdout.split('\0').filter((path) => path !== ''));
+const tracked = new Set(run('git', ['ls-files', '-z', '--recurse-submodules']).stdout.split('\0').filter((path) => path !== ''));
 const listed = Object.entries(turbo.tasks)
   .filter(([, task]) => task.inputs !== undefined && !task.inputs.includes('$TURBO_DEFAULT$'))
   .map(([name]) => name);

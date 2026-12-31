@@ -21,7 +21,8 @@ verify() {
   (
     cd "$dir" || exit 1
     echo "pre-push: checking ${short}" >&2
-    pnpm install --frozen-lockfile >&2 &&
+    env -u GIT_DIR git submodule update --init --quiet >&2 &&
+      pnpm install --frozen-lockfile >&2 &&
       mkdir -p "$steps" node_modules/.cache/graph-route &&
       ln -s "$steps" node_modules/.cache/graph-route/steps &&
       pnpm check >&2

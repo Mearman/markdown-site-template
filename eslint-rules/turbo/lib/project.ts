@@ -10,7 +10,7 @@ export function trackedPaths(root: string): readonly string[] {
       Reflect.deleteProperty(environment, name);
     }
   }
-  const run = spawnSync('git', ['ls-files', '-z', '--cached'], { cwd: root, encoding: 'utf8', env: environment, maxBuffer: 268_435_456 });
+  const run = spawnSync('git', ['ls-files', '-z', '--cached', '--recurse-submodules'], { cwd: root, encoding: 'utf8', env: environment, maxBuffer: 268_435_456 });
   if (run.status !== 0) {
     throw new Error(`git ls-files failed in ${root}: ${run.stderr}`);
   }
