@@ -111,7 +111,7 @@ export function permanentUrlsFromFiles(files: ReadonlyMap<string, string>): read
     });
   }
 
-  return [...urls].filter((url) => !siteConfig.retiredUrls.includes(url)).sort();
+  return [...urls].sort();
 }
 
 /**
@@ -134,7 +134,7 @@ export function permanentUrlsFromDocs(docs: readonly Doc[]): readonly string[] {
     });
   }
 
-  return [...urls].filter((url) => !siteConfig.retiredUrls.includes(url)).sort();
+  return [...urls].sort();
 }
 
 /**
