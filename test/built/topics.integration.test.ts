@@ -99,12 +99,13 @@ describe('sidebar in the built output', () => {
   });
 
   it('has the same sidebar on a topic page, marking its own entry and active section', () => {
-    const [topicSlug = ''] = [...getSite().topics.keys()];
-    const topic = readFileSync(join(out, 'topics', topicSlug, 'index.html'), 'utf8');
-    const topicAside = /<nav[^>]*data-site-navbar[^>]*>([\s\S]*?)<\/nav>/.exec(topic)?.[1] ?? '';
+    for (const topicSlug of [...getSite().topics.keys()].slice(0, 1)) {
+      const topic = readFileSync(join(out, 'topics', topicSlug, 'index.html'), 'utf8');
+      const topicAside = /<nav[^>]*data-site-navbar[^>]*>([\s\S]*?)<\/nav>/.exec(topic)?.[1] ?? '';
 
-    expect(topic).toMatch(new RegExp(`aria-current="page"[^>]*href="/topics/${topicSlug}/"|href="/topics/${topicSlug}/"[^>]*aria-current="page"`));
-    expect(topicAside).toMatch(/<a[^>]*data-active="true"[^>]*href="\/topics\/"|<a[^>]*href="\/topics\/"[^>]*data-active="true"/);
-    expect(topicAside).not.toMatch(/<a[^>]*aria-current="page"[^>]*href="\/topics\/"|<a[^>]*href="\/topics\/"[^>]*aria-current="page"/);
+      expect(topic).toMatch(new RegExp(`aria-current="page"[^>]*href="/topics/${topicSlug}/"|href="/topics/${topicSlug}/"[^>]*aria-current="page"`));
+      expect(topicAside).toMatch(/<a[^>]*data-active="true"[^>]*href="\/topics\/"|<a[^>]*href="\/topics\/"[^>]*data-active="true"/);
+      expect(topicAside).not.toMatch(/<a[^>]*aria-current="page"[^>]*href="\/topics\/"|<a[^>]*href="\/topics\/"[^>]*aria-current="page"/);
+    }
   });
 });

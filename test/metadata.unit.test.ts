@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { buildModel } from '../src/lib/model';
 import { firstParagraph, metadataFor, subtitleFor } from '../src/lib/metadata';
 import type { Publication } from '../src/lib/schema';
+import { siteOrigin } from '../src/lib/analyse';
 
 function doc(path: string, front: string, body: string, published: Publication = true): ReturnType<typeof buildModel>['docs'][number] {
   const model = buildModel({ files: new Map([[path, `---\ntitle: T\npublished: ${String(published)}\n${front}---\n${body}\n`]]), repos: [] });
@@ -35,8 +36,8 @@ describe('metadataFor', () => {
   it('sets noindex, nofollow on an unlisted post while keeping its OpenGraph and Twitter cards', () => {
     const meta = metadataFor(doc('posts/2024-05-02-u.md', 'tags: [ai]\n', 'First paragraph.', 'unlisted'));
     expect(meta.robots).toEqual({ follow: false, index: false });
-    expect(meta.openGraph).toMatchObject({ images: [{ alt: 'T', height: 630, url: 'https://site.example/og/posts/u.png', width: 1200 }], url: '/posts/u/' });
-    expect(meta.twitter).toMatchObject({ card: 'summary_large_image', images: ['https://site.example/og/posts/u.png'] });
+    expect(meta.openGraph).toMatchObject({ images: [{ alt: 'T', height: 630, url: `${siteOrigin}/og/posts/u.png`, width: 1200 }], url: '/posts/u/' });
+    expect(meta.twitter).toMatchObject({ card: 'summary_large_image', images: [`${siteOrigin}/og/posts/u.png`] });
   });
 
   it('describes a page as a website', () => {

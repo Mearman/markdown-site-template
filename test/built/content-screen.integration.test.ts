@@ -4,6 +4,7 @@ import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { formatScreenFindings, screenBuiltFile } from '../../src/lib/content-screen';
+import { siteConfig } from '../../src/site.config';
 
 const out = join(process.cwd(), 'out');
 
@@ -38,7 +39,7 @@ describe('built output content screen', () => {
     const sampleLength = 24;
     expect(screenBuiltFile('posts/x/index.html', '<p>Sensitive: private plan figures</p>').map((f) => f.rule)).toContain('drafting marker');
     expect(screenBuiltFile('graph.json', `{"token":"ghp_${'a'.repeat(sampleLength)}"}`).map((f) => f.rule)).toContain('credential');
-    expect(screenBuiltFile('posts/x/index.html', '<a href="https://github.com/octocat/my-site/blob/main/a.obj">src</a>').map((f) => f.rule)).toContain(
+    expect(screenBuiltFile('posts/x/index.html', `<a href="https://github.com/${siteConfig.repository}/blob/main/a.obj">src</a>`).map((f) => f.rule)).toContain(
       'private repository blob link',
     );
   });

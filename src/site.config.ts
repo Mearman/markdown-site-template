@@ -1,3 +1,6 @@
+/* Addresses that were published once and have since been removed on purpose. Every other published post and page address must stay reachable. These are the template's sample content. */
+const retiredUrls: readonly string[] = ['/posts/writing-posts-as-markdown-files/', '/posts/publishing-drafts-when-ready/', '/pages/how-this-sample-site-works/'];
+
 /** Everything that identifies the site and its author. Edit this file first after creating a repository from the template. */
 export const siteConfig = {
   /** The name shown as the home page heading, in the header and in page metadata. */
@@ -12,6 +15,8 @@ export const siteConfig = {
   owners: ['octocat', 'example-org'],
   /** The repository holding the site's source, as `owner/name`. Published content may not link to its files, so that a private source stays unlinked. */
   repository: 'octocat/my-site',
+  /** Addresses that were published once and have since been removed on purpose. Every other published post and page address must stay reachable. These are the template's sample content. */
+  retiredUrls,
   /** The line under the name on the home page. */
   tagline: 'I suppose I should have a website.',
 } as const;

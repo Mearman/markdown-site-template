@@ -64,7 +64,7 @@
         "data/references.json",
         "data/prose/**",
         "data/prose-baseline.json",
-        "public/graphics/**/*.svg",
+        "public/**",
         "package.json",
         "pnpm-lock.yaml"
       ]
@@ -136,7 +136,7 @@
     },
     "test": {
       "dependsOn": ["generate:font"],
-      "inputs": [".github/workflows/*.yml", ".husky/*", "*.md", "docs/**/*.md", "{posts,pages,topics,repos}/**", "app/**", "data/**", "public/graphics/**/*.svg", "src/**", "**/*.ts", "**/*.tsx", "**/*.json", "!.git/**", "!.next/**", "!.turbo/**", "!next-env.d.ts", "!node_modules/**", "!out/**"],
+      "inputs": [".github/workflows/*.yml", ".husky/*", "*.md", "docs/**/*.md", "{posts,pages,topics,repos}/**", "app/**", "data/**", "public/**", "src/**", "**/*.ts", "**/*.tsx", "**/*.json", "!.git/**", "!.next/**", "!.turbo/**", "!next-env.d.ts", "!node_modules/**", "!out/**"],
       "passThroughEnv": ["VITEST_MAX_WORKERS"]
     },
     "test:export": {

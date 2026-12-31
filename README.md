@@ -9,7 +9,7 @@ It gives you posts, pages and topics, citations, maths, charts and diagrams, ful
 1. Select **Use this template** on github.com.
 2. Edit [`src/site.config.ts`](src/site.config.ts): your name, the address of the site, your GitHub accounts and the repository name.
 3. In the repository settings, set **Pages** to deploy from **GitHub Actions**.
-4. Replace the sample files in `posts/`, `pages/` and `topics/` with your own.
+4. Replace the sample files in `posts/`, `pages/` and `topics/` with your own. A published address normally has to stay reachable; the samples are listed in `retiredUrls` so that you can delete them.
 5. Push to `main`.
 
 The site must be served from the root of its origin: a `<user>.github.io` repository, or any repository with a custom domain set in the Pages settings. A project address such as `<user>.github.io/<repo>/` does not work.

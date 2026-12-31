@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { classifyScreenFile, formatScreenFindings, isPublishedMarkdown, isSecretFilePath, screenBuiltFile, screenCommitMessage, screenFile, screenRules } from '../src/lib/content-screen';
+import { siteOrigin } from '../src/lib/analyse';
+import { siteConfig } from '../src/site.config';
 
 const sampleLength = 24;
 const tokenLength = 20;
@@ -100,7 +102,7 @@ const syntheticRules = new Map<string, { readonly negative: readonly string[]; r
   [
     'MAC address',
     {
-      negative: ['12:34:56', 'https://site.example/'],
+      negative: ['12:34:56', `${siteOrigin}/`],
       positive: ['aa:bb:cc:dd:ee:ff', '00:1A:2B:3C:4D:5E'],
     },
   ],
@@ -143,7 +145,7 @@ const syntheticRules = new Map<string, { readonly negative: readonly string[]; r
     'private repository blob link',
     {
       negative: ['https://github.com/octocat/gundam/blob/main/README.md'],
-      positive: [`https://github.com/octocat/my-site/blob/main/posts/${'a'.repeat(hexLength)}.md`],
+      positive: [`https://github.com/${siteConfig.repository}/blob/main/posts/${'a'.repeat(hexLength)}.md`],
     },
   ],
 ]);
@@ -236,7 +238,7 @@ describe('content screen', () => {
     expect(screenCommitMessage(badMsg).map((f) => f.rule)).toEqual(['session identifier', 'Claude session URL']);
 
     expect(screenBuiltFile('posts/a/index.html', '<p>Sensitive: private figures</p>').map((f) => f.rule)).toEqual(['drafting marker']);
-    expect(screenBuiltFile('posts/a/index.html', '<a href="https://github.com/octocat/my-site/blob/main/a.obj">src</a>').map((f) => f.rule)).toEqual([
+    expect(screenBuiltFile('posts/a/index.html', `<a href="https://github.com/${siteConfig.repository}/blob/main/a.obj">src</a>`).map((f) => f.rule)).toEqual([
       'private repository blob link',
     ]);
   });

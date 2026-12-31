@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { layoutTitle, ogCards, ogPath, ogSlug, ogUrl, urlOfOgSlug } from '../src/lib/og';
 import { getSite } from '../src/lib/site';
+import { siteOrigin } from '../src/lib/analyse';
 
 /* The first page import loads the renderer, highlighter and citation engines. */
 const coldStartMilliseconds = 60_000;
@@ -48,7 +49,7 @@ describe('image addresses', () => {
   });
 
   it('builds the absolute URL on the canonical origin', () => {
-    expect(ogUrl('/posts/a/')).toBe('https://site.example/og/posts/a.png');
+    expect(ogUrl('/posts/a/')).toBe(`${siteOrigin}/og/posts/a.png`);
   });
 
   it('round-trips a page through its route segments', () => {
@@ -112,16 +113,16 @@ describe('page metadata', () => {
   it('points a published page at its image on both card kinds', async () => {
     const { generateMetadata } = await import('../app/[[...slug]]/page');
     const meta = await generateMetadata({ params: Promise.resolve({ slug: ['posts', 'seen'] }) });
-    expect(meta.openGraph?.images).toEqual([{ alt: 'Seen post', height: 630, url: 'https://site.example/og/posts/seen.png', width: 1200 }]);
-    expect(meta.twitter?.images).toEqual(['https://site.example/og/posts/seen.png']);
+    expect(meta.openGraph?.images).toEqual([{ alt: 'Seen post', height: 630, url: `${siteOrigin}/og/posts/seen.png`, width: 1200 }]);
+    expect(meta.twitter?.images).toEqual([`${siteOrigin}/og/posts/seen.png`]);
   }, coldStartMilliseconds);
 
   it('gives an unlisted page its image along with noindex, nofollow robots metadata', async () => {
     const { generateMetadata } = await import('../app/[[...slug]]/page');
     const meta = await generateMetadata({ params: Promise.resolve({ slug: ['posts', 'unlisted'] }) });
     expect(meta.robots).toEqual({ follow: false, index: false });
-    expect(meta.openGraph?.images).toEqual([{ alt: 'Unlisted post', height: 630, url: 'https://site.example/og/posts/unlisted.png', width: 1200 }]);
-    expect(meta.twitter?.images).toEqual(['https://site.example/og/posts/unlisted.png']);
+    expect(meta.openGraph?.images).toEqual([{ alt: 'Unlisted post', height: 630, url: `${siteOrigin}/og/posts/unlisted.png`, width: 1200 }]);
+    expect(meta.twitter?.images).toEqual([`${siteOrigin}/og/posts/unlisted.png`]);
   }, coldStartMilliseconds);
 
   it('carries no image and no draft title on a ghost page', async () => {

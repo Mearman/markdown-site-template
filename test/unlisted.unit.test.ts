@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { tagEntries, topicEntries } from '../src/lib/sidebar';
+import { siteOrigin } from '../src/lib/analyse';
 
 /* The first page import transforms and loads the renderer, highlighter and citation engines, while the rest of the suite competes for the same processors. */
 const coldStartMilliseconds = 300_000;
@@ -105,9 +106,9 @@ describe('unlisted publishing', () => {
   it('adds noindex, nofollow robots metadata while preserving OpenGraph and Twitter cards on unlisted pages', async () => {
     const { generateMetadata } = await import('../app/[[...slug]]/page');
     const entries = [
-      [['posts', 'secret-unlisted'], `${unlistedPostMarker} title`, 'https://site.example/og/posts/secret-unlisted.png'],
-      [['pages', 'secret-page'], `${unlistedPageMarker} page`, 'https://site.example/og/pages/secret-page.png'],
-      [['topics', 'shared-tag-topic'], `${unlistedTopicMarker} Topic`, 'https://site.example/og/topics/shared-tag-topic.png'],
+      [['posts', 'secret-unlisted'], `${unlistedPostMarker} title`, `${siteOrigin}/og/posts/secret-unlisted.png`],
+      [['pages', 'secret-page'], `${unlistedPageMarker} page`, `${siteOrigin}/og/pages/secret-page.png`],
+      [['topics', 'shared-tag-topic'], `${unlistedTopicMarker} Topic`, `${siteOrigin}/og/topics/shared-tag-topic.png`],
     ] as const;
     const metas = await Promise.all(entries.map(async ([slug, title, ogImage]) => ({ meta: await generateMetadata({ params: Promise.resolve({ slug: [...slug] }) }), ogImage, title })));
     for (const { meta, ogImage, title } of metas) {

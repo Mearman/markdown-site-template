@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import { z } from 'zod';
 
+import { siteConfig } from '../site.config';
 import { isPublished } from './model';
 import type { Doc } from './model';
 import { locate, replaceLastSegment, resolveLocation, urlFor } from './paths';
@@ -110,7 +111,7 @@ export function permanentUrlsFromFiles(files: ReadonlyMap<string, string>): read
     });
   }
 
-  return [...urls].sort();
+  return [...urls].filter((url) => !siteConfig.retiredUrls.includes(url)).sort();
 }
 
 /**
@@ -133,7 +134,7 @@ export function permanentUrlsFromDocs(docs: readonly Doc[]): readonly string[] {
     });
   }
 
-  return [...urls].sort();
+  return [...urls].filter((url) => !siteConfig.retiredUrls.includes(url)).sort();
 }
 
 /**
@@ -264,7 +265,7 @@ export function readContentFilesAtRef(root: string, ref: string): ReadonlyMap<st
 }
 
 /**
- * Computes the union of required published URLs across the resolved git baseline commits.
+ * Computes the union of required published URLs across the resolved git baseline commits, less the ones the site configuration retires.
  * @param root - Absolute path of the repository root.
  * @param explicitBase - Optional commitish from `PUBLISHED_URLS_BASE`.
  * @returns Sorted, unique URLs the working tree must preserve.
@@ -277,5 +278,5 @@ export function requiredPublishedUrls(root: string, explicitBase?: string): read
     }
   }
 
-  return [...urls].sort();
+  return [...urls].filter((url) => !siteConfig.retiredUrls.includes(url)).sort();
 }

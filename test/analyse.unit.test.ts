@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { analyse } from '../src/lib/analyse';
 import { parseReferences } from '../src/lib/citations';
 import { buildModel } from '../src/lib/model';
+import { siteOrigin } from '../src/lib/analyse';
 
 const year1984 = 1984;
 const year2024 = 2024;
@@ -102,7 +103,7 @@ describe('analyse', () => {
   });
 
   it('resolves site-origin links and keeps assets that exist', () => {
-    const result = run({ 'pages/about.md': post('# A\n'), 'posts/2024-05-01-a.md': post('[a](https://site.example/pages/about/) ![i](a/fig.svg)') }, { extra: ['posts/a/fig.svg'] });
+    const result = run({ 'pages/about.md': post('# A\n'), 'posts/2024-05-01-a.md': post(`[a](${siteOrigin}/pages/about/) ![i](a/fig.svg)`) }, { extra: ['posts/a/fig.svg'] });
     expect(result.problems).toEqual([]);
   });
 
