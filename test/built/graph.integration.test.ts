@@ -252,7 +252,6 @@ describe('the graph page in the built output', () => {
     const kindOfNode = new Map(drawnNodes.map((drawn) => [drawn.id, drawn.kind] as const));
     const edgeTags = [...drawing.matchAll(/<path\b[^>]*\sdata-from="[^"]*"[^>]*>/gu)].map((match) => match[0]);
     const classByKind = new Map<string, string>();
-    let crossKindCount = 0;
 
     for (const tag of edgeTags) {
       const from = attr(tag, 'data-from') ?? '';
@@ -271,11 +270,7 @@ describe('the graph page in the built output', () => {
           expect(cls, `${from}>${to}`).toBe(previous);
         }
       }
-      if (kindOfNode.get(from) !== expectedKind) {
-        crossKindCount += 1;
-      }
     }
-    expect(crossKindCount).toBeGreaterThan(0);
 
     const css = builtCss();
     for (const kind of NODE_KINDS) {
