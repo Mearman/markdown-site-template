@@ -54,3 +54,7 @@ pnpm check:prose
 ```
 
 See [Checks](docs/checks.md), [Prose checks](docs/prose-checks.md), [Task caching](docs/task-caching.md) and [The site graph](docs/graph.md).
+
+## Licence
+
+[MIT](LICENSE). The typeface and packages the site depends on keep their own licences.
