@@ -27,7 +27,7 @@ verify() {
     pnpm install --frozen-lockfile >&2 &&
       mkdir -p "$steps" node_modules/.cache/graph-route &&
       ln -s "$steps" node_modules/.cache/graph-route/steps &&
-      pnpm turbo run check:binary check:screen check:prose check:urls lint lint:turbo typecheck test test:inputs visibility check:export >&2
+      pnpm check >&2
   ) || status=1
   git worktree remove --force "$dir"
   return "$status"

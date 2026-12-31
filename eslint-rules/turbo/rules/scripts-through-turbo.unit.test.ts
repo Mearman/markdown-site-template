@@ -15,6 +15,7 @@ const workflowBlock = project({
 });
 const quoted = project({ ...base, '.github/workflows/ci.yaml': 'jobs:\n  build:\n    steps:\n      - run: "pnpm lint"\n' });
 const exempted = project({ ...base, '.husky/pre-commit': 'pnpm check:prose --staged\n', '.github/workflows/ci.yml': 'jobs:\n  x:\n    steps:\n      - run: pnpm commitlint --from a --to b\n' });
+const wrapper = project({ 'package.json': JSON.stringify({ scripts: { ...scripts, check: 'turbo run lint check:prose' } }), '.husky/pre-push': 'pnpm check >&2\n' });
 const reasons = { commitlint: 'reads the commit range, not the tree', 'check:prose': 'reads the staged files from the index' };
 
 tester.run('scripts-through-turbo', scriptsThroughTurbo, {
@@ -35,6 +36,7 @@ tester.run('scripts-through-turbo', scriptsThroughTurbo, {
   ],
   valid: [
     { code: tasks, filename: clean },
+    { code: tasks, filename: wrapper },
     { code: tasks, filename: exempted, options: [{ exempt: reasons }] },
     { code: '{}', filename: clean },
   ],

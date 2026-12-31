@@ -42,16 +42,11 @@ If your repository is private, the source stays private and only the built site 
 ## Checks
 
 ```sh
-pnpm eslint .
-pnpm tsc --noEmit
-pnpm check:binary
-pnpm check:screen
-pnpm check:urls
-pnpm test
-pnpm test:built
-pnpm test:inputs
-pnpm check:prose
+pnpm check   # everything the pre-push hook and CI run, including the build and its tests
+pnpm build   # the site only, written to out/
 ```
+
+`pnpm check` runs through Turborepo, so a task whose inputs are unchanged is replayed. To run one part, use `pnpm turbo run <task>` with `lint`, `typecheck`, `test`, `test:inputs`, `check:prose`, `check:screen` or `check:urls`, or `pnpm test:built`.
 
 See [Checks](docs/checks.md), [Prose checks](docs/prose-checks.md), [Task caching](docs/task-caching.md) and [The site graph](docs/graph.md).
 

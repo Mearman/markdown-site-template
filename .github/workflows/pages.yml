@@ -40,7 +40,7 @@ jobs:
             node_modules/.cache/graph-route
           key: turbo-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: turbo-
-      - run: pnpm turbo run check:binary check:screen check:prose check:urls lint lint:turbo typecheck test test:inputs visibility check:export
+      - run: pnpm check
         env:
           DO_NOT_TRACK: 1
           GITHUB_TOKEN: ${{ github.token }}

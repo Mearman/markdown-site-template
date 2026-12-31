@@ -10,11 +10,6 @@ import lintStaged from '../lint-staged.config';
 
 const read = (path: string): string => readFileSync(join(process.cwd(), path), 'utf8');
 
-/** The tasks of each `pnpm turbo run` line in a file. */
-function turboTasks(path: string): readonly (readonly string[])[] {
-  return [...read(path).matchAll(/pnpm turbo run (?<tasks>[\w: -]+?)(?: >&2)?$/gmu)].map((match) => (match.groups?.tasks ?? '').trim().split(/\s+/u));
-}
-
 describe('the prose check wiring', () => {
   it('is a package script linting every prose file with ESLint', () => {
     const { scripts } = z.object({ scripts: z.record(z.string(), z.string()) }).parse(JSON.parse(read('package.json')));
@@ -30,14 +25,12 @@ describe('the prose check wiring', () => {
     expect(globs).toEqual(['{README.md,{docs,posts,pages,topics,repos}/**/*.md}']);
   });
 
-  it('is in the Turborepo run of the pre-push hook and of CI', () => {
-    for (const path of ['.husky/pre-push', '.github/workflows/pages.yml']) {
-      const runs = turboTasks(path);
+  it('is in the check script that the pre-push hook and CI run', () => {
+    const { scripts } = z.object({ scripts: z.record(z.string(), z.string()) }).parse(JSON.parse(read('package.json')));
 
-      expect(runs.length, path).toBeGreaterThan(0);
-      for (const tasks of runs) {
-        expect(tasks, path).toContain('check:prose');
-      }
+    expect(scripts.check?.split(' ')).toContain('check:prose');
+    for (const path of ['.husky/pre-push', '.github/workflows/pages.yml']) {
+      expect(read(path), path).toMatch(/pnpm check(?: >&2)?$/mu);
     }
   });
 

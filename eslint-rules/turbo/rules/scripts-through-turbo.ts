@@ -6,7 +6,7 @@ import { tasksOf } from '../lib/ast';
 
 type Options = [{ exempt?: Record<string, string> }?];
 
-/** Requires the package.json scripts that a husky hook (`.husky/*`) or a workflow (`.github/workflows/*.yml`) runs through pnpm to have a Turborepo task, and to be run as `pnpm turbo run <task>` rather than as the bare script, so the hook and CI share one cache. A hook line is a command line; a workflow's commands are its `run:` values, plain, quoted or block scalars. The `exempt` option lists the scripts that may run bare, each with the reason, and a listed script that nothing runs is reported so the list cannot go stale. */
+/** Requires the package.json scripts that a husky hook (`.husky/*`) or a workflow (`.github/workflows/*.yml`) runs through pnpm to have a Turborepo task, and to be run as `pnpm turbo run <task>` rather than as the bare script, so the hook and CI share one cache. A script whose own command is `turbo run` may be run bare, since it already goes through Turborepo. A hook line is a command line; a workflow's commands are its `run:` values, plain, quoted or block scalars. The `exempt` option lists the scripts that may run bare, each with the reason, and a listed script that nothing runs is reported so the list cannot go stale. */
 export const scriptsThroughTurbo: JSONRuleDefinition<{ MessageIds: 'bare' | 'noTask' | 'stale'; RuleOptions: Options }> = {
   create(context) {
     const root = rootOf(context.filename);
@@ -27,7 +27,8 @@ export const scriptsThroughTurbo: JSONRuleDefinition<{ MessageIds: 'bare' | 'noT
               }
               run.add(script);
               const key = `${line.file}:${String(line.line)}:${script}`;
-              if (Object.hasOwn(exempt, script) || reported.has(key)) {
+              // A script that is itself a `turbo run` already shares the cache.
+              if (scripts.get(script)?.startsWith('turbo run ') === true || Object.hasOwn(exempt, script) || reported.has(key)) {
                 continue;
               }
               reported.add(key);

@@ -42,7 +42,7 @@ function createRepo(withSources: boolean): Setup {
   mkdirSync(dir);
   mkdirSync(bin);
 
-  /* Stub pnpm so `check:screen` runs the real repository screener against the temp repo while `install`/`turbo` fail fast without running a Next.js build. */
+  /* Stub pnpm so `check:screen` runs the real repository screener against the temp repo while `install`/`check` fail fast without running a Next.js build. */
   const pnpmStub = [
     '#!/bin/sh',
     'if [ "$1" = "check:screen" ]; then',
@@ -125,7 +125,7 @@ describe('the pre-push hook', () => {
     const stub = join(setup.bin, 'pnpm');
     writeFileSync(stub, readFileSync(stub, 'utf8').replace('exit 1', `
 if [ "$1" = install ]; then exit 0; fi
-if [ "$1" = turbo ]; then
+if [ "$1" = check ]; then
   cat "$TURBO_CACHE_DIR/cached" > node_modules/.cache/graph-route/steps/saved
 fi
 exit 1`));

@@ -81,11 +81,10 @@ describe('package scripts', () => {
     expect(expand('check:built')).toEqual([...expand('test:built'), 'git diff --exit-code']);
   });
 
-  it('runs the full Pages checks locally before a push', () => {
-    const checks = (file: string): string[] =>
-      (/pnpm turbo run ([\w: -]+)/u.exec(readFileSync(join(process.cwd(), file), 'utf8'))?.[1] ?? '').trim().split(' ').sort();
-    const local = checks('.husky/pre-push');
-    expect(local).toEqual(checks('.github/workflows/pages.yml'));
-    expect(local).toEqual(expect.arrayContaining(['check:screen', 'check:urls', 'test', 'test:inputs', 'visibility', 'check:export']));
+  it('runs the full Pages checks locally before a push, through one script', () => {
+    for (const file of ['.husky/pre-push', '.github/workflows/pages.yml']) {
+      expect(readFileSync(join(process.cwd(), file), 'utf8'), file).toMatch(/pnpm check(?: >&2)?$/mu);
+    }
+    expect(expand('check')).toEqual(expect.arrayContaining([...expand('check:built'), 'jiti scripts/check-screen.ts', 'jiti scripts/check-urls.ts', 'tsc --noEmit', 'vitest run --project unit', 'vitest run --project task-inputs']));
   });
 });

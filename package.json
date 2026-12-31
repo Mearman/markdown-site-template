@@ -83,6 +83,7 @@
     "build:export": "next build --webpack",
     "build:index": "pagefind --site out",
     "build:sw": "serwist build serwist.config.ts",
+    "check": "turbo run check:binary check:screen check:prose check:urls lint lint:turbo typecheck test test:inputs visibility check:export",
     "check:binary": "jiti scripts/check-binary.ts",
     "check:built": "turbo run check:export",
     "check:export": "git diff --exit-code",
